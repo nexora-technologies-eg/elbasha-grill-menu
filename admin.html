@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم مشويات الباشا — EL BASHA GRILL Admin</title>
+<meta name="theme-color" content="#0b0807">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0b0807;
+  --ink:#120c0a;
+  --panel:#19110e;
+  --panel2:#221713;
+  --red:#9a1010;
+  --red-d:#5a0c0c;
+  --red-l:#c01c1c;
+  --gold:#c9a24b;
+  --gold-l:#f0d58a;
+  --gold-d:#a07018;
+  --cream:#efe3cc;
+  --muted:#b8a88c;
+  --line:rgba(201,162,75,.24);
+  --ok:#22c55e;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+  --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='20' viewBox='0 0 32 20'%3E%3Crect width='32' height='20' fill='%23120c0a'/%3E%3Cpath d='M16 1.5 27 10 16 18.5 5 10Z' fill='%239a1010'/%3E%3Cpath d='M16 5 23 10 16 15 9 10Z' fill='%23e4d2b0'/%3E%3Cpath d='M16 8 19 10 16 12 13 10Z' fill='%234a4a1a'/%3E%3Cpath d='M0 0h32v1.6H0zM0 18.4h32V20H0z' fill='%23b8863a'/%3E%3C/svg%3E");
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a24b' stroke-opacity='.06' stroke-width='1'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,sans-serif;
+  background-color:var(--black);
+  background-image:var(--star);
+  color:var(--cream);
+  line-height:1.55;
+  min-height:100vh;
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+input,select,textarea{
+  font-size:14px;
+  font-weight:600;
+  border:1.5px solid rgba(201,162,75,.28);
+  border-radius:11px;
+  padding:9px 12px;
+  width:100%;
+  color:var(--cream);
+  background:rgba(11,8,7,.72);
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+input::placeholder,textarea::placeholder{color:#8c7c65}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold-l);
+  box-shadow:0 0 0 3px rgba(201,162,75,.16);
+}
+select option{background:#18100d;color:var(--cream)}
+textarea{resize:vertical}
+
+.btn{
+  background:linear-gradient(135deg,var(--red),var(--red-d));
+  color:#fff;
+  border:1px solid var(--gold-l);
+  border-radius:11px;
+  padding:9px 18px;
+  font-weight:800;
+  font-size:13.8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  text-decoration:none;
+  transition:transform .16s,box-shadow .2s,filter .2s;
+  white-space:nowrap;
+}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 20px rgba(154,16,16,.45);filter:brightness(1.06)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.gold{
+  background:linear-gradient(135deg,#f8e6ae,var(--gold));
+  color:#1a0f08;
+  border-color:#f8e6ae;
+}
+.btn.gold:hover:not(:disabled){box-shadow:0 8px 20px rgba(201,162,75,.35)}
+.btn.ghost{
+  background:rgba(201,162,75,.07);
+  color:var(--gold-l);
+  border:1px solid var(--line);
+}
+.btn.ghost:hover:not(:disabled){border-color:var(--gold);background:rgba(201,162,75,.15);box-shadow:none}
+.btn.red{
+  background:rgba(239,68,68,.12);
+  color:#fca5a5;
+  border:1px solid rgba(239,68,68,.38);
+}
+.btn.red:hover:not(:disabled){background:rgba(239,68,68,.24);box-shadow:none}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:9px}
+
+/* ---------- Login ---------- */
+.login{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:22px;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(154,16,16,.58), transparent 62%),
+    radial-gradient(ellipse at 50% 110%, rgba(201,162,75,.18), transparent 55%),
+    var(--star),var(--black);
+}
+.login-card{
+  position:relative;
+  overflow:hidden;
+  width:min(410px,100%);
+  text-align:center;
+  border-radius:26px;
+  border:1.5px solid var(--gold);
+  background:linear-gradient(170deg,#1f1511,#100907);
+  box-shadow:0 24px 70px rgba(0,0,0,.72),0 0 60px rgba(154,16,16,.28);
+}
+.weave-top{height:12px;background:var(--weave) repeat-x center / auto 12px}
+.login-inner{padding:28px 26px 30px}
+.plate-mini{
+  width:138px;
+  margin:0 auto 14px;
+  padding:22px 12px 12px;
+  border-radius:999px 999px 18px 18px;
+  background:radial-gradient(circle at 50% 28%,#fbf5e6 0,#efe3cc 65%,#dcc9a2 100%);
+  border:2.5px solid var(--gold);
+  box-shadow:0 0 0 4px var(--ink),0 0 0 5px rgba(201,162,75,.7),0 14px 36px rgba(0,0,0,.55);
+}
+.plate-mini img{width:100%;height:auto;display:block}
+.login-card h1{
+  font-family:'Aref Ruqaa','Cairo',serif;
+  font-size:2rem;
+  line-height:1.3;
+  background:linear-gradient(180deg,#f8e6ae,var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  margin-bottom:4px;
+}
+.login-sub{color:var(--muted);font-size:13.8px;margin-bottom:18px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-left:44px;text-align:center;letter-spacing:.06em;font-size:15.5px}
+.pw-eye{
+  position:absolute;left:8px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:var(--gold-l);font-size:13px;font-weight:700;padding:4px 8px;
+}
+.login-back{
+  display:inline-block;margin-top:16px;font-size:13px;color:var(--muted);text-decoration:underline;
+}
+.login-back:hover{color:var(--gold-l)}
+
+/* ---------- App Shell ---------- */
+.app{
+  display:grid;
+  grid-template-columns:264px 1fr;
+  min-height:100vh;
+}
+aside{
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(180deg,#1a100d 0%,#0f0907 100%);
+  border-left:1px solid var(--line);
+}
+.aside-inner{
+  padding:20px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  flex:1;
+}
+.aside-brand{text-align:center;margin-bottom:14px}
+.aside-brand .plate-mini{width:110px;padding:18px 10px 10px;margin-bottom:8px}
+.aside-brand b{
+  display:block;
+  font-family:'Aref Ruqaa','Cairo',serif;
+  font-size:1.35rem;
+  color:var(--gold-l);
+}
+.aside-brand span{font-size:11.5px;color:var(--muted);letter-spacing:.12em}
+aside a{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:11px 14px;
+  border-radius:12px;
+  color:var(--cream);
+  text-decoration:none;
+  font-weight:700;
+  font-size:14.2px;
+  cursor:pointer;
+  opacity:.82;
+  border:1px solid transparent;
+  transition:all .18s;
+}
+aside a:hover{opacity:1;background:rgba(201,162,75,.08);border-color:rgba(201,162,75,.2)}
+aside a.on{
+  opacity:1;
+  color:#1a0f08;
+  background:linear-gradient(135deg,#f8e6ae,var(--gold));
+  border-color:#f8e6ae;
+  box-shadow:0 6px 18px rgba(201,162,75,.22);
+}
+aside .sep{font-size:11px;font-weight:800;color:var(--gold);opacity:.72;margin:14px 12px 4px}
+.aside-sync{
+  margin-top:auto;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  font-size:12px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+main{padding:26px;max-width:1160px;width:100%;margin:0 auto}
+.head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.head h1{
+  font-family:'Aref Ruqaa','Cairo',serif;
+  font-size:2.1rem;
+  line-height:1.25;
+  background:linear-gradient(180deg,#f8e6ae,var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.head-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.card{
+  background:linear-gradient(165deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 10px 28px rgba(0,0,0,.35);
+  margin-bottom:16px;
+}
+.card h3{
+  font-size:1.12rem;
+  font-weight:800;
+  color:var(--gold-l);
+  margin-bottom:6px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(152px,1fr));
+  gap:12px;
+  margin-bottom:16px;
+}
+.stat{
+  background:linear-gradient(165deg,#261612,#140c0a);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:15px 16px;
+  position:relative;
+  overflow:hidden;
+}
+.stat::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-l),transparent);
+}
+.stat b{font-size:1.9rem;font-weight:900;color:var(--gold-l);display:block;line-height:1.15}
+.stat span{font-size:12.6px;font-weight:700;color:var(--muted)}
+
+.status-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700;
+  border:1px solid var(--line);background:rgba(18,12,10,.7);color:var(--cream);
+}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--warn)}
+.dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.dot.warn{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.dot.bad{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+
+.warn-box{
+  background:rgba(245,158,11,.12);
+  border:1px solid rgba(245,158,11,.42);
+  color:#fde68a;
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:14px;
+}
+.sold-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;margin:4px;border-radius:999px;
+  background:rgba(154,16,16,.38);border:1px solid rgba(239,68,68,.5);
+  color:#fecaca;font-size:12.8px;font-weight:700;cursor:pointer;
+}
+.sold-pill:hover{background:rgba(34,197,94,.22);border-color:rgba(34,197,94,.5);color:#bbf7d0}
+
+/* ---------- Item editor ---------- */
+.group-header{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;margin:14px 0 12px;border-radius:13px;
+  background:rgba(154,16,16,.22);border:1px solid rgba(201,162,75,.32);
+}
+.group-header:first-of-type{margin-top:6px}
+.group-header .gh-inputs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1;min-width:220px}
+.group-header input{max-width:240px}
+.group-header select{max-width:155px}
+
+.item-card{
+  border:1.5px solid rgba(201,162,75,.22);
+  border-radius:15px;
+  padding:14px;
+  margin-bottom:11px;
+  background:rgba(11,8,7,.52);
+  transition:border-color .2s;
+}
+.item-card:hover{border-color:rgba(201,162,75,.45)}
+.item-card.off{opacity:.66;border-style:dashed;background:rgba(11,8,7,.3)}
+.item-card.feat{border-color:rgba(240,213,138,.6);box-shadow:0 0 18px rgba(201,162,75,.1)}
+.item-top{
+  display:grid;
+  grid-template-columns:1.8fr 125px auto;
+  gap:8px;
+  align-items:center;
+}
+.item-top.sized{grid-template-columns:1fr auto}
+.item-sub{
+  display:grid;
+  grid-template-columns:1fr 1fr 1.6fr;
+  gap:8px;
+  margin-top:8px;
+}
+.acts{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+
+.sizes-box{
+  margin-top:10px;
+  padding:11px 12px;
+  border-radius:12px;
+  background:rgba(25,17,14,.85);
+  border:1px dashed rgba(201,162,75,.32);
+}
+.sizes-box-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;
+  font-size:12.5px;font-weight:800;color:var(--gold-l);
+}
+.size-row{
+  display:grid;
+  grid-template-columns:1fr 120px auto;
+  gap:8px;
+  align-items:center;
+  margin-bottom:6px;
+}
+.size-row:last-child{margin-bottom:0}
+
+.sw{position:relative;width:44px;height:24px;flex:none;display:inline-block}
+.sw input{display:none}
+.sw span{position:absolute;inset:0;background:#3a2c26;border:1px solid var(--line);border-radius:99px;transition:.2s}
+.sw span:before{content:'';position:absolute;width:18px;height:18px;left:2px;top:2px;background:var(--cream);border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--ok);border-color:var(--ok)}
+.sw input:checked+span:before{transform:translateX(20px);background:#fff}
+
+.star-btn{
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+  border-radius:9px;padding:5px 9px;font-size:14px;line-height:1.1;
+}
+.star-btn.on{background:rgba(240,213,138,.2);border-color:var(--gold-l);color:var(--gold-l)}
+
+/* ---------- Categories ---------- */
+.cat-row{
+  display:grid;
+  grid-template-columns:1.1fr 1.3fr auto auto;
+  gap:9px;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px dashed var(--line);
+}
+.cat-row:last-child{border-bottom:0}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+label.lbl{font-size:12.5px;font-weight:800;color:var(--gold-l);display:block;margin:10px 0 4px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);
+  background:#1c120e;color:var(--gold-l);border:1px solid var(--gold);
+  padding:11px 22px;border-radius:999px;font-weight:800;font-size:14px;
+  box-shadow:0 12px 32px rgba(0,0,0,.6);transition:.26s;z-index:99;white-space:nowrap;
+}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:880px){
+  .app{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-left:0;border-bottom:1px solid var(--line)}
+  .aside-inner{flex-direction:row;overflow-x:auto;padding:10px;gap:6px;scrollbar-width:none}
+  .aside-inner::-webkit-scrollbar{display:none}
+  .aside-brand,.sep,.aside-sync{display:none}
+  aside a{white-space:nowrap;font-size:13px;padding:8px 12px}
+  .item-top,.item-top.sized,.item-sub,.cat-row,.grid2,.grid3,.size-row{grid-template-columns:1fr}
+  main{padding:14px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+
+<script src="menu-data.js?v=2"></script>
+<script>
+const STORE = window.ELBASHA_STORE;
+let D = STORE.load();
+let view = 'dash';
+let auth = Boolean(sessionStorage.getItem(STORE.PASS_SESSION_KEY));
+let openCat = D.sections[0]?.id || '';
+let itemSearch = '';
+let kvState = { connected: false, empty: false, offline: false, loaded: false };
+let saveTimer = 0;
+
+const $r = document.getElementById('root');
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function toast(m) {
+  const t = document.getElementById('toast');
+  t.textContent = m;
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function syncBadgeHtml() {
+  if (!kvState.loaded) return '<span class="status-pill"><span class="dot warn"></span>جاري فحص السحابة...</span>';
+  if (kvState.connected && !kvState.empty) return '<span class="status-pill"><span class="dot ok"></span>متصل بالسحابة Cloudflare KV</span>';
+  if (kvState.connected && kvState.empty) return '<span class="status-pill"><span class="dot warn"></span>KV جاهز — اضغط «حفظ ونشر» للمزامنة</span>';
+  if (kvState.offline) return '<span class="status-pill"><span class="dot bad"></span>تعذر الاتصال بالسيرفر</span>';
+  return '<span class="status-pill"><span class="dot warn"></span>وضع محلي (اربط MENU_KV على Cloudflare)</span>';
+}
+
+function allItems() {
+  const list = [];
+  D.sections.forEach(sec => (sec.groups || []).forEach(g => (g.items || []).forEach(it => list.push({ sec, g, it }))));
+  return list;
+}
+
+async function saveNow(msg = 'تم الحفظ والنشر على المنيو ✓') {
+  clearTimeout(saveTimer);
+  STORE.saveLocal(D);
+  const res = await STORE.save(D);
+  if (res && res.ok) {
+    kvState = { connected: true, empty: false, offline: false, loaded: true };
+    if (res.updatedAt) D.updatedAt = res.updatedAt;
+    toast(msg);
+    updateSyncIndicators();
+    return true;
+  }
+  if (res && res.error === 'UNAUTHORIZED') {
+    toast('انتهت صلاحية الجلسة — سجّل دخول مرة أخرى');
+    logout();
+    return false;
+  }
+  if (res && res.error === 'KV_NOT_BOUND') {
+    kvState = { connected: false, empty: false, offline: false, loaded: true };
+    toast('تم الحفظ محلياً (اربط KV للنشر للجميع)');
+  } else {
+    toast('تم الحفظ محلياً — تعذرت المزامنة مع السحابة');
+  }
+  updateSyncIndicators();
+  return false;
+}
+
+function scheduleSave(msg = 'تم الحفظ والنشر ✓') {
+  STORE.saveLocal(D);
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => saveNow(msg), 550);
+}
+
+function updateSyncIndicators() {
+  const s1 = document.getElementById('topSync');
+  const s2 = document.getElementById('sideSync');
+  if (s1) s1.innerHTML = syncBadgeHtml();
+  if (s2) {
+    const cls = (kvState.connected && !kvState.empty) ? 'ok' : (kvState.offline ? 'bad' : 'warn');
+    const txt = (kvState.connected && !kvState.empty) ? 'متصل بالسحابة' : (kvState.connected ? 'KV جاهز للنشر' : 'وضع محلي');
+    s2.innerHTML = `<span class="dot ${cls}"></span><span>${txt}</span>`;
+  }
+}
+
+async function refreshRemote() {
+  const r = await STORE.syncRemote();
+  kvState = { connected: Boolean(r.kvBound), empty: Boolean(r.empty), offline: Boolean(r.offline), loaded: true };
+  if (r.data) {
+    D = r.data;
+    if (!D.sections.some(s => s.id === openCat)) openCat = D.sections[0]?.id || '';
+  }
+  if (auth) draw();
+}
+
+/* ---------- Login ---------- */
+function loginUI() {
+  $r.innerHTML = `<div class="login">
+    <div class="login-card">
+      <div class="weave-top" aria-hidden="true"></div>
+      <div class="login-inner">
+        <div class="plate-mini">
+          <img src="logo.png" alt="مشويات الباشا">
+        </div>
+        <h1>لوحة تحكم الباشا</h1>
+        <p class="login-sub">أدخل كلمة المرور لإدارة المنيو والأسعار والأقسام</p>
+        <div class="pw-wrap">
+          <input type="password" id="pw" placeholder="كلمة المرور" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+          <button type="button" class="pw-eye" onclick="const i=document.getElementById('pw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'إظهار':'إخفاء'">إظهار</button>
+        </div>
+        <button class="btn gold" id="loginBtn" style="width:100%;margin-top:14px;padding:12px" onclick="login()">تسجيل الدخول</button>
+        <a href="index.html" class="login-back">العودة إلى المنيو الرئيسي</a>
+      </div>
+    </div>
+  </div>`;
+  setTimeout(() => document.getElementById('pw')?.focus(), 80);
+}
+
+async function login() {
+  const pw = document.getElementById('pw').value;
+  if (!pw) return toast('أدخل كلمة المرور أولاً');
+  const btn = document.getElementById('loginBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'جاري التحقق...'; }
+  try {
+    const res = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ action: 'login', password: pw })
+    });
+    const out = await res.json();
+    if (res.ok && out.ok) {
+      sessionStorage.setItem(STORE.PASS_SESSION_KEY, pw);
+      auth = true;
+      await refreshRemote();
+      draw();
+      toast('أهلاً بك يا باشا 👋');
+    } else if (out.error === 'AUTH_NOT_CONFIGURED') {
+      toast('يرجى ضبط ADMIN_PASSWORD في إعدادات Cloudflare أولاً');
+    } else {
+      toast('كلمة المرور غير صحيحة');
+    }
+  } catch {
+    toast('تعذر الاتصال بالسيرفر، حاول مرة أخرى');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'تسجيل الدخول'; }
+  }
+}
+
+function logout() {
+  sessionStorage.removeItem(STORE.PASS_SESSION_KEY);
+  auth = false;
+  draw();
+}
+
+/* ---------- Shell ---------- */
+function draw() {
+  if (!auth) return loginUI();
+  const tabs = [
+    ['dash', '📊 نظرة عامة'],
+    ['menu', '🔥 الأصناف والأسعار'],
+    ['cats', '🗂 الأقسام'],
+    ['set', '⚙️ الهوية والأمان'],
+    ['data', '💾 نسخ احتياطي']
+  ];
+  $r.innerHTML = `<div class="app">
+    <aside>
+      <div class="weave-top" aria-hidden="true"></div>
+      <div class="aside-inner">
+        <div class="aside-brand">
+          <div class="plate-mini"><img src="logo.png" alt="مشويات الباشا"></div>
+          <b>مشويات الباشا</b>
+          <span>ADMIN PANEL</span>
+        </div>
+        <div class="sep">إدارة المنيو</div>
+        ${tabs.map(([k, l]) => `<a class="${view === k ? 'on' : ''}" onclick="view='${k}';draw()">${l}</a>`).join('')}
+        <div class="sep">روابط سريعة</div>
+        <a href="index.html" target="_blank">👁 معاينة المنيو</a>
+        <a onclick="saveNow('تم حفظ ونشر المنيو على السحابة ✓')">☁️ حفظ ونشر الآن</a>
+        <a onclick="logout()">🚪 تسجيل الخروج</a>
+        <div class="aside-sync" id="sideSync"></div>
+      </div>
+    </aside>
+    <main id="m"></main>
+  </div>`;
+  ({ dash, menu, cats, set, data })[view]();
+  updateSyncIndicators();
+}
+
+/* ---------- Dashboard ---------- */
+function dash() {
+  const flat = allItems();
+  const items = flat.map(x => x.it);
+  const sold = flat.filter(x => x.it.avail === false);
+  const sized = items.filter(i => Array.isArray(i.s) && i.s.length);
+  const feat = items.filter(i => i.featured);
+  const prices = [];
+  items.forEach(i => {
+    if (Array.isArray(i.s) && i.s.length) i.s.forEach(x => prices.push(+x[1] || 0));
+    else prices.push(+i.p || 0);
+  });
+  const avg = prices.length ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : 0;
+
+  document.getElementById('m').innerHTML = `
+    <div class="head">
+      <div>
+        <h1>أهلاً بك في لوحة تحكم الباشا</h1>
+        <div id="topSync" style="margin-top:6px"></div>
+      </div>
+      <div class="head-acts">
+        <button class="btn gold" onclick="saveNow('تمت المزامنة والنشر بنجاح ✓')">☁️ حفظ ونشر المنيو</button>
+        <a class="btn ghost" href="index.html" target="_blank">👁 فتح المنيو</a>
+      </div>
+    </div>
+
+    ${kvState.connected && kvState.empty ? '<div class="warn-box">💡 قاعدة البيانات السحابية جاهزة وفارغة — اضغط «حفظ ونشر المنيو» لرفع المنيو الحالي ومزامنته لجميع العملاء.</div>' : ''}
+
+    <div class="stats">
+      <div class="stat"><b>${D.sections.length}</b><span>إجمالي الأقسام</span></div>
+      <div class="stat"><b>${items.length}</b><span>إجمالي الأصناف</span></div>
+      <div class="stat"><b>${sold.length}</b><span>أصناف متوقفة (نفذت)</span></div>
+      <div class="stat"><b>${sized.length}</b><span>أصناف متعددة الأحجام</span></div>
+      <div class="stat"><b>${feat.length}</b><span>أصناف مميزة ★</span></div>
+      <div class="stat"><b>${avg} ${esc(D.settings.currency || 'جنيه')}</b><span>متوسط السعر</span></div>
+    </div>
+
+    <div class="card">
+      <h3>📢 شريط الإعلان / عرض اليوم</h3>
+      <p class="hint" style="margin-bottom:10px">يظهر أعلى المنيو مباشرة بخط واضح للعملاء (اتركه فارغاً لإخفائه).</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input id="ntInput" style="flex:1;min-width:240px" value="${esc(D.settings.notice)}" placeholder="مثال: عرض اليوم 🔥 خصم ١٥٪ على صينية اللمة لطلبات الصالة والتيك أواي">
+        <button class="btn gold" onclick="D.settings.notice=document.getElementById('ntInput').value.trim();saveNow('تم تحديث شريط الإعلان ✓')">حفظ الإعلان</button>
+        ${D.settings.notice ? `<button class="btn ghost" onclick="D.settings.notice='';saveNow('تم إخفاء الإعلان');dash()">إخفاء</button>` : ''}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>الأصناف المتوقفة حالياً (نفذت)</h3>
+      <p class="hint" style="margin-bottom:10px">${sold.length ? 'اضغط على أي صنف لإعادته «متاح» فوراً:' : 'جميع الأصناف متاحة حالياً ✅'}</p>
+      <div>
+        ${sold.map(x => `<button type="button" class="sold-pill" onclick="setItemAvail('${esc(x.it.id)}',true)">✕ ${esc(x.it.n)} <small style="opacity:.75">(${esc(x.sec.title)})</small> — إعادة تفعيل</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function setItemAvail(id, val) {
+  const f = findItem(id);
+  if (!f) return;
+  f.it.avail = val;
+  saveNow(val ? 'تمت إعادة تفعيل الصنف ✓' : 'تم إيقاف الصنف');
+  dash();
+}
+
+/* ---------- Items & Prices ---------- */
+function menu() {
+  const sec = D.sections.find(x => x.id === openCat) || D.sections[0];
+  if (!sec) {
+    document.getElementById('m').innerHTML = `<div class="head"><h1>الأصناف والأسعار</h1><button class="btn gold" onclick="view='cats';draw()">إضافة قسم أولاً</button></div>`;
+    return;
+  }
+  openCat = sec.id;
+  if (!sec.groups || !sec.groups.length) {
+    sec.groups = [{ title: '', kind: 'cards', items: [] }];
+  }
+  const q = itemSearch.trim().toLowerCase();
+
+  document.getElementById('m').innerHTML = `
+    <div class="head">
+      <div>
+        <h1>إدارة الأصناف والأسعار</h1>
+        <div id="topSync" style="margin-top:6px"></div>
+      </div>
+      <div class="head-acts">
+        <button class="btn gold" onclick="addItem(0)">+ إضافة صنف جديد</button>
+        <button class="btn ghost" onclick="addGroup()">+ مجموعة فرعية</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="grid2" style="margin-bottom:10px">
+        <div>
+          <label class="lbl" style="margin-top:0">اختر القسم</label>
+          <select onchange="openCat=this.value;itemSearch='';menu()">
+            ${D.sections.map(s => {
+              const cnt = (s.groups || []).reduce((a, g) => a + (g.items || []).length, 0);
+              return `<option value="${esc(s.id)}" ${s.id === sec.id ? 'selected' : ''}>${esc(s.title)} (${cnt} صنف)${s.visible === false ? ' [مخفي]' : ''}</option>`;
+            }).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="lbl" style="margin-top:0">بحث سريع داخل القسم</label>
+          <input value="${esc(itemSearch)}" placeholder="ابحث باسم الصنف أو المكونات..." oninput="itemSearch=this.value;menu()">
+        </div>
+      </div>
+
+      ${sec.groups.map((g, gi) => {
+        const shown = (g.items || []).map((it, idx) => ({ it, idx })).filter(({ it }) =>
+          !q || [it.n, it.d, it.badge].join(' ').toLowerCase().includes(q)
+        );
+        return `
+          <div class="group-header">
+            <div class="gh-inputs">
+              <input value="${esc(g.title)}" placeholder="عنوان المجموعة الفرعية (اختياري)" onchange="D.sections.find(x=>x.id==='${esc(sec.id)}').groups[${gi}].title=this.value;scheduleSave()">
+              <select onchange="D.sections.find(x=>x.id==='${esc(sec.id)}').groups[${gi}].kind=this.value;scheduleSave();menu()">
+                <option value="cards" ${g.kind !== 'rows' ? 'selected' : ''}>عرض: كروت</option>
+                <option value="rows" ${g.kind === 'rows' ? 'selected' : ''}>عرض: قائمة صفوف</option>
+              </select>
+            </div>
+            <div class="acts">
+              <button class="btn gold sm" onclick="addItem(${gi})">+ صنف هنا</button>
+              ${sec.groups.length > 1 ? `<button class="btn red sm" onclick="delGroup(${gi})">حذف المجموعة</button>` : ''}
+            </div>
+          </div>
+          ${shown.map(({ it, idx }) => renderItemEditor(sec, gi, it, idx)).join('') || '<p class="hint" style="text-align:center;padding:16px">لا توجد أصناف مطابقة</p>'}
+        `;
+      }).join('')}
+    </div>`;
+}
+
+function renderItemEditor(sec, gi, it, idx) {
+  const sized = Array.isArray(it.s) && it.s.length > 0;
+  return `
+    <div class="item-card ${it.avail === false ? 'off' : ''} ${it.featured ? 'feat' : ''}">
+      <div class="item-top ${sized ? 'sized' : ''}">
+        <input value="${esc(it.n)}" placeholder="اسم الصنف" onchange="upd('${esc(it.id)}','n',this.value)">
+        ${sized ? '' : `<input type="number" min="0" dir="ltr" value="${it.p ?? 0}" placeholder="السعر" onchange="upd('${esc(it.id)}','p',Math.max(0,+this.value||0))">`}
+        <div class="acts">
+          <button type="button" class="star-btn ${it.featured ? 'on' : ''}" title="تمييز الصنف" onclick="upd('${esc(it.id)}','featured',${!it.featured});menu()">${it.featured ? '★' : '☆'}</button>
+          <label class="sw" title="متاح / نفذ">
+            <input type="checkbox" ${it.avail !== false ? 'checked' : ''} onchange="upd('${esc(it.id)}','avail',this.checked);menu()">
+            <span></span>
+          </label>
+          <button type="button" class="btn ghost sm" title="تحويل بين سعر واحد / أحجام" onclick="toggleSized('${esc(it.id)}')">${sized ? 'سعر واحد' : 'أحجام'}</button>
+          <button type="button" class="btn ghost sm" title="نسخ" onclick="dupItem(${gi},${idx})">نسخ</button>
+          <button type="button" class="btn ghost sm" title="لأعلى" onclick="mvItem(${gi},${idx},-1)">↑</button>
+          <button type="button" class="btn ghost sm" title="لأسفل" onclick="mvItem(${gi},${idx},1)">↓</button>
+          <button type="button" class="btn red sm" title="حذف" onclick="delItem(${gi},${idx})">✕</button>
+        </div>
+      </div>
+
+      ${sized ? `
+        <div class="sizes-box">
+          <div class="sizes-box-head">
+            <span>الأحجام والأسعار</span>
+            <button type="button" class="btn ghost sm" onclick="addSize('${esc(it.id)}')">+ حجم جديد</button>
+          </div>
+          ${it.s.map((sz, si) => `
+            <div class="size-row">
+              <input value="${esc(sz[0])}" placeholder="اسم الحجم (وسط / كبير / نصف...)" onchange="updSize('${esc(it.id)}',${si},0,this.value)">
+              <input type="number" min="0" dir="ltr" value="${sz[1]}" placeholder="السعر" onchange="updSize('${esc(it.id)}',${si},1,Math.max(0,+this.value||0))">
+              <button type="button" class="btn red sm" onclick="delSize('${esc(it.id)}',${si})">✕</button>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <div class="item-sub">
+        <input value="${esc(it.badge)}" placeholder="شارة (مثال: من 3 إلى 4 أفراد / الأكثر طلباً)" onchange="upd('${esc(it.id)}','badge',this.value)">
+        <input value="${esc(it.dLabel)}" placeholder="عنوان الوصف (اختياري: المكونات)" onchange="upd('${esc(it.id)}','dLabel',this.value)">
+        <input value="${esc(it.d)}" placeholder="الوصف أو المكونات (افصل بـ  +  لعمل شرائح أنيقة)" onchange="upd('${esc(it.id)}','d',this.value)">
+      </div>
+    </div>`;
+}
+
+function findItem(id) {
+  for (const sec of D.sections) {
+    for (let gi = 0; gi < (sec.groups || []).length; gi++) {
+      const items = sec.groups[gi].items || [];
+      const idx = items.findIndex(x => x.id === id);
+      if (idx > -1) return { sec, gi, idx, it: items[idx] };
+    }
+  }
+  return null;
+}
+
+function upd(id, key, val) {
+  const f = findItem(id);
+  if (!f) return;
+  f.it[key] = val;
+  scheduleSave('تم تحديث الصنف ✓');
+}
+function updSize(id, si, col, val) {
+  const f = findItem(id);
+  if (!f || !Array.isArray(f.it.s) || !f.it.s[si]) return;
+  f.it.s[si][col] = val;
+  scheduleSave('تم تحديث السعر ✓');
+}
+function addSize(id) {
+  const f = findItem(id);
+  if (!f) return;
+  if (!Array.isArray(f.it.s)) f.it.s = [];
+  f.it.s.push(['حجم جديد', 100]);
+  scheduleSave('تمت إضافة حجم ✓');
+  menu();
+}
+function delSize(id, si) {
+  const f = findItem(id);
+  if (!f || !Array.isArray(f.it.s)) return;
+  if (f.it.s.length <= 1) return toast('يجب وجود حجم واحد على الأقل — أو حوّل الصنف لسعر واحد');
+  f.it.s.splice(si, 1);
+  scheduleSave('تم حذف الحجم');
+  menu();
+}
+function toggleSized(id) {
+  const f = findItem(id);
+  if (!f) return;
+  if (Array.isArray(f.it.s) && f.it.s.length) {
+    f.it.p = f.it.s[0][1] || 0;
+    delete f.it.s;
+  } else {
+    f.it.s = [['وسط', f.it.p || 100], ['كبير', (f.it.p || 100) + 40]];
+    delete f.it.p;
+  }
+  scheduleSave('تم تحويل نمط السعر ✓');
+  menu();
+}
+function addItem(gi) {
+  const sec = D.sections.find(x => x.id === openCat);
+  if (!sec) return;
+  if (!sec.groups[gi]) sec.groups[gi] = { title: '', kind: 'cards', items: [] };
+  sec.groups[gi].items.unshift({
+    id: STORE.uid(sec.id),
+    n: 'صنف جديد',
+    p: 100,
+    avail: true,
+    featured: false,
+    badge: '',
+    dLabel: '',
+    d: ''
+  });
+  saveNow('تمت إضافة الصنف ✓');
+  menu();
+}
+function dupItem(gi, idx) {
+  const sec = D.sections.find(x => x.id === openCat);
+  if (!sec) return;
+  const orig = sec.groups[gi].items[idx];
+  const copy = JSON.parse(JSON.stringify(orig));
+  copy.id = STORE.uid(sec.id);
+  copy.n = orig.n + ' (نسخة)';
+  sec.groups[gi].items.splice(idx + 1, 0, copy);
+  saveNow('تم نسخ الصنف ✓');
+  menu();
+}
+function mvItem(gi, idx, dir) {
+  const sec = D.sections.find(x => x.id === openCat);
+  const arr = sec?.groups[gi]?.items;
+  if (!arr || idx + dir < 0 || idx + dir >= arr.length) return;
+  [arr[idx], arr[idx + dir]] = [arr[idx + dir], arr[idx]];
+  scheduleSave('تم تغيير الترتيب');
+  menu();
+}
+function delItem(gi, idx) {
+  const sec = D.sections.find(x => x.id === openCat);
+  if (!sec || !confirm('هل تريد حذف هذا الصنف نهائياً؟')) return;
+  sec.groups[gi].items.splice(idx, 1);
+  saveNow('تم حذف الصنف');
+  menu();
+}
+function addGroup() {
+  const sec = D.sections.find(x => x.id === openCat);
+  if (!sec) return;
+  sec.groups.push({ title: 'مجموعة جديدة', kind: 'cards', items: [] });
+  saveNow('تمت إضافة مجموعة فرعية ✓');
+  menu();
+}
+function delGroup(gi) {
+  const sec = D.sections.find(x => x.id === openCat);
+  if (!sec || sec.groups.length <= 1) return;
+  if (!confirm('سيتم حذف المجموعة بجميع أصنافها، متأكد؟')) return;
+  sec.groups.splice(gi, 1);
+  saveNow('تم حذف المجموعة');
+  menu();
+}
+
+/* ---------- Sections ---------- */
+function cats() {
+  document.getElementById('m').innerHTML = `
+    <div class="head">
+      <div>
+        <h1>إدارة الأقسام وترتيبها</h1>
+        <div id="topSync" style="margin-top:6px"></div>
+      </div>
+      <div class="head-acts">
+        <button class="btn gold" onclick="addCat()">+ إضافة قسم جديد</button>
+      </div>
+    </div>
+    <div class="card">
+      ${D.sections.map((s, n) => `
+        <div class="cat-row">
+          <input value="${esc(s.title)}" placeholder="اسم القسم" onchange="D.sections[${n}].title=this.value;scheduleSave()">
+          <input value="${esc(s.note)}" placeholder="ملاحظة أسفل العنوان (اختياري)" onchange="D.sections[${n}].note=this.value;scheduleSave()">
+          <label class="sw" title="إظهار / إخفاء القسم">
+            <input type="checkbox" ${s.visible !== false ? 'checked' : ''} onchange="D.sections[${n}].visible=this.checked;scheduleSave()">
+            <span></span>
+          </label>
+          <div class="acts">
+            <button class="btn ghost sm" onclick="openCat='${esc(s.id)}';view='menu';draw()">الأصناف</button>
+            <button class="btn ghost sm" onclick="mvCat(${n},-1)">↑</button>
+            <button class="btn ghost sm" onclick="mvCat(${n},1)">↓</button>
+            <button class="btn red sm" onclick="delCat(${n})">✕</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+}
+function addCat() {
+  const id = STORE.uid('sec');
+  D.sections.push({ id, title: 'قسم جديد', note: '', visible: true, groups: [{ title: '', kind: 'cards', items: [] }] });
+  saveNow('تمت إضافة القسم ✓');
+  cats();
+}
+function mvCat(n, dir) {
+  if (n + dir < 0 || n + dir >= D.sections.length) return;
+  [D.sections[n], D.sections[n + dir]] = [D.sections[n + dir], D.sections[n]];
+  scheduleSave('تم تغيير ترتيب الأقسام');
+  cats();
+}
+function delCat(n) {
+  if (!confirm('سيتم حذف القسم بجميع أصنافه، هل أنت متأكد؟')) return;
+  D.sections.splice(n, 1);
+  if (!D.sections.some(s => s.id === openCat)) openCat = D.sections[0]?.id || '';
+  saveNow('تم حذف القسم');
+  cats();
+}
+
+/* ---------- Settings & Security ---------- */
+function set() {
+  const s = D.settings;
+  const f = (k, lbl, ph = '', dir = '') => `
+    <div>
+      <label class="lbl">${lbl}</label>
+      <input id="f_${k}" ${dir ? `dir="${dir}"` : ''} value="${esc(s[k])}" placeholder="${ph}">
+    </div>`;
+
+  document.getElementById('m').innerHTML = `
+    <div class="head">
+      <div>
+        <h1>الهوية والواتساب والأمان</h1>
+        <div id="topSync" style="margin-top:6px"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>إعدادات المطعم والتواصل</h3>
+      <div class="grid2">
+        ${f('nameAr', 'اسم المطعم بالعربي', 'مشويات الباشا')}
+        ${f('nameEn', 'اسم المطعم بالإنجليزي', 'EL BASHA GRILL', 'ltr')}
+        ${f('slogan', 'السلوجن (الشعار)', 'مشويات الباشا... أنت الباشا')}
+        ${f('hint', 'السطر الإرشادي أسفل زر المنيو', 'اختر أصنافك وأرسل طلبك على واتساب مباشرة')}
+        ${f('whatsapp', 'رقم واتساب الطلبات (بكود الدولة بدون +)', '201007475474', 'ltr')}
+        ${f('phone', 'رقم التليفون المعروض في الفوتر', '01007475474', 'ltr')}
+        ${f('facebook', 'رابط صفحة Facebook', 'https://facebook.com/...', 'ltr')}
+        ${f('instagram', 'رابط حساب Instagram', 'https://instagram.com/...', 'ltr')}
+        ${f('address', 'العنوان (اختياري)', 'مثال: طنطا — شارع ...')}
+        ${f('hours', 'مواعيد العمل (اختياري)', 'مثال: يومياً من ١٢ ظ حتى ٣ ص')}
+        ${f('currency', 'العملة', 'جنيه')}
+        ${f('deliveryFeeNote', 'ملاحظة رسوم التوصيل', 'الإجمالي لا يشمل رسوم التوصيل (إن وجدت)')}
+      </div>
+
+      <div style="margin-top:16px;display:flex;align-items:center;gap:12px">
+        <label class="sw"><input type="checkbox" id="f_ordering" ${s.ordering !== false ? 'checked' : ''}><span></span></label>
+        <span style="font-weight:700;font-size:14.5px">تفعيل السلة وإرسال الطلبات عبر واتساب</span>
+      </div>
+
+      <div style="margin-top:18px">
+        <button class="btn gold" onclick="saveSettings()">💾 حفظ الإعدادات ونشرها</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🔒 تغيير كلمة مرور لوحة التحكم</h3>
+      <p class="hint" style="margin-bottom:10px">تُحفظ كلمة المرور مشفّرة (SHA-256) على السحابة Cloudflare KV ولا تظهر في الكود أو في المنيو نهائياً.</p>
+      <div class="grid3">
+        <div>
+          <label class="lbl">كلمة المرور الحالية</label>
+          <input type="password" id="pw_cur" dir="ltr" placeholder="••••••••">
+        </div>
+        <div>
+          <label class="lbl">كلمة المرور الجديدة (٦ أحرف+)</label>
+          <input type="password" id="pw_new" dir="ltr" placeholder="••••••••">
+        </div>
+        <div>
+          <label class="lbl">تأكيد كلمة المرور الجديدة</label>
+          <input type="password" id="pw_conf" dir="ltr" placeholder="••••••••">
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <button class="btn" id="pwBtn" onclick="changePass()">تحديث كلمة المرور</button>
+      </div>
+    </div>`;
+}
+
+function saveSettings() {
+  ['nameAr','nameEn','slogan','hint','whatsapp','phone','facebook','instagram','address','hours','currency','deliveryFeeNote'].forEach(k => {
+    const el = document.getElementById('f_' + k);
+    if (el) D.settings[k] = el.value.trim();
+  });
+  D.settings.ordering = document.getElementById('f_ordering').checked;
+  saveNow('تم حفظ الإعدادات ونشرها ✓');
+}
+
+async function changePass() {
+  const cur = document.getElementById('pw_cur').value;
+  const nw = document.getElementById('pw_new').value;
+  const cf = document.getElementById('pw_conf').value;
+  if (!cur || !nw) return toast('املأ كلمة المرور الحالية والجديدة');
+  if (nw.length < 6) return toast('كلمة المرور الجديدة يجب أن تكون ٦ أحرف على الأقل');
+  if (nw !== cf) return toast('كلمتا المرور غير متطابقتين');
+
+  const btn = document.getElementById('pwBtn');
+  btn.disabled = true; btn.textContent = 'جاري التحديث...';
+  try {
+    const res = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ action: 'change', currentPassword: cur, newPassword: nw })
+    });
+    const out = await res.json();
+    if (res.ok && out.ok) {
+      sessionStorage.setItem(STORE.PASS_SESSION_KEY, nw);
+      document.getElementById('pw_cur').value = '';
+      document.getElementById('pw_new').value = '';
+      document.getElementById('pw_conf').value = '';
+      toast('تم تغيير كلمة المرور بنجاح ✓');
+    } else if (out.error === 'INVALID_CURRENT_PASSWORD') {
+      toast('كلمة المرور الحالية غير صحيحة');
+    } else if (out.error === 'KV_NOT_BOUND') {
+      toast('يرجى ربط Cloudflare KV لتفعيل تغيير كلمة المرور');
+    } else {
+      toast('حدث خطأ أثناء تحديث كلمة المرور');
+    }
+  } catch {
+    toast('تعذر الاتصال بالسيرفر');
+  } finally {
+    btn.disabled = false; btn.textContent = 'تحديث كلمة المرور';
+  }
+}
+
+/* ---------- Backup & Restore ---------- */
+function data() {
+  document.getElementById('m').innerHTML = `
+    <div class="head">
+      <div>
+        <h1>النسخ الاحتياطي واستعادة المنيو</h1>
+        <div id="topSync" style="margin-top:6px"></div>
+      </div>
+    </div>
+    <div class="card">
+      <p style="font-size:14.5px;margin-bottom:16px;color:var(--muted);line-height:1.8">
+        احتفظ بنسخة احتياطية كاملة (JSON) من جميع أقسام وأصناف وأسعار وإعدادات منيو مشويات الباشا، أو استعد نسخة محفوظة سابقاً، أو أعد الضبط للنسخة الأصلية.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn gold" onclick="exp()">⬇ تحميل نسخة احتياطية (JSON)</button>
+        <button class="btn ghost" onclick="document.getElementById('imp').click()">⬆ استيراد نسخة محفوظة</button>
+        <button class="btn red" onclick="if(confirm('إعادة كل الأصناف والأسعار للنسخة الأصلية لمشويات الباشا؟')){D=STORE.resetLocal();saveNow('تمت استعادة المنيو الأصلي ✓').then(()=>data())}">↺ استعادة المنيو الأصلي</button>
+      </div>
+      <input type="file" id="imp" accept=".json" hidden onchange="imp(this.files[0])">
+    </div>`;
+}
+function exp() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 2)], { type: 'application/json' }));
+  a.download = 'elbasha-menu-backup.json';
+  a.click();
+  toast('تم تنزيل النسخة الاحتياطية ✓');
+}
+function imp(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      D = STORE.normalize(JSON.parse(r.result));
+      saveNow('تم استيراد المنيو ونشره بنجاح ✓').then(() => draw());
+    } catch {
+      toast('الملف غير صالح — تأكد أنه ملف JSON صحيح');
+    }
+  };
+  r.readAsText(file);
+}
+
+draw();
+refreshRemote();
+</script>
+</body>
+</html>
